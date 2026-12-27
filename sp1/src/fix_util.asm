@@ -379,7 +379,7 @@ fix_restore:
 		movem.l	(a7)+, d0/a0
 		rts
 
-	section	bss
+	section	bss,bss
 	align 1
 
-r_fixmap_backup:	dcb.w FIXMAP_BACKUP_SIZE
+r_fixmap_backup:	ds.w FIXMAP_BACKUP_SIZE

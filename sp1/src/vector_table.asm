@@ -28,8 +28,8 @@ irq2_handler:
 		move.w	#$2, ($a,a6)	; ack int
 		rte
 
-	section bss
+	section bss,bss
 	align 1
 
-r_vblank_count:		dc.w $0
-r_timer_count:		dc.w $0
+r_vblank_count:		ds.w 1
+r_timer_count:		ds.w 1

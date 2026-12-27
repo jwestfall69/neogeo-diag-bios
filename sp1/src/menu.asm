@@ -171,8 +171,8 @@ print_menu_list:
 
 d_xys_d_exit_menu:	XY_STRING LEFT_MARGIN, 26, "D: Exit menu"
 
-	section bss
+	section bss,bss
 	align 1
 
-r_menu_list:		dc.l	$0
-r_menu_cursor:		dc.b	$0
+r_menu_list:		ds.l 1
+r_menu_cursor:		ds.b 1

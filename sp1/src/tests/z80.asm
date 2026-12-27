@@ -380,7 +380,7 @@ d_xys_z80_slot_switch_num:	XY_STRING 29,  4, "[SS ]"
 d_xys_z80_sm1_tests:		XY_STRING 24,  4, "[SM1]"
 d_xys_z80_snd_reg:		XY_STRING LEFT_MARGIN, 10, "SND REG: "
 
-	section bss
+	section bss,bss
 	align 1
 
-r_z80_test_flags:		dc.b $0
+r_z80_test_flags:		ds.b 1

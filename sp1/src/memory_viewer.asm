@@ -310,9 +310,9 @@ d_xys_screen_list:
 
 d_xys_vram:	XY_STRING LEFT_MARGIN, 7, "VRAM"
 
-	section bss
+	section bss,bss
 	align 2
 
-r_is_vram:	dc.b	$0
-r_slot_num:	dc.b	$0
-r_slot_max:	dc.b	$0
+r_is_vram:	ds.b 1
+r_slot_num:	ds.b 1
+r_slot_max:	ds.b 1

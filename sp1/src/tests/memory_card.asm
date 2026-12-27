@@ -614,8 +614,8 @@ d_xys_size_bytes:		XY_STRING 19, 25, "BYTES"
 d_xys_tests_passed:		XY_STRING LEFT_MARGIN,  9, "ALL TESTS PASSED"
 d_xys_running_tests:		XY_STRING LEFT_MARGIN,  9, "RUNNING TESTS..."
 
-	section bss
+	section bss,bss
 	align 1
 
-r_memcard_size:			dc.l $0
-r_memcard_flags:		dc.b $0
+r_memcard_size:			ds.l 1
+r_memcard_flags:		ds.b 1

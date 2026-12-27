@@ -85,11 +85,10 @@ ec_dupe_check:
 	section data
 	align 1
 
-d_str_dupe_found: 	STRING "EC DUPE FOUND:"
+d_str_dupe_found:	STRING "EC DUPE FOUND:"
 d_str_no_dupes:		STRING "NO EC DUPES FOUND"
 
-	section bss
+	section bss,bss
 	align 1
 
-r_ec_seen:
-	dcb.b	32
+r_ec_seen:	ds.b 32

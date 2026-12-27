@@ -323,14 +323,14 @@ print_hold_ss_to_reset:
 d_xys_hold_ss_to_reset:		XY_STRING LEFT_MARGIN, 27, "HOLD START/SELECT TO SOFT RESET"
 d_xys_release_ss:		XY_STRING LEFT_MARGIN, 27, "RELEASE START/SELECT"
 
-	section bss
+	section bss,bss
 	align 1
 
-r_p1_input:			dc.b $0
-r_p1_input_edge:		dc.b $0
-r_p1_input_aux:			dc.b $0
-r_p1_input_aux_edge:		dc.b $0
-r_p2_input:			dc.b $0
-r_p2_input_edge:		dc.b $0
-r_p2_input_aux:			dc.b $0
-r_p2_input_aux_edge:		dc.b $0
+r_p1_input:			ds.b 1
+r_p1_input_edge:		ds.b 1
+r_p1_input_aux:			ds.b 1
+r_p1_input_aux_edge:		ds.b 1
+r_p2_input:			ds.b 1
+r_p2_input_edge:		ds.b 1
+r_p2_input_aux:			ds.b 1
+r_p2_input_aux_edge:		ds.b 1

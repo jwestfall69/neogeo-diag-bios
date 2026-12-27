@@ -179,7 +179,7 @@ d_xys_screen_list:
 d_xys_waiting_pulse:
 	XY_STRING LEFT_MARGIN, 20, "WAITING FOR CALENDAR PULSE..."
 
-	section bss
+	section bss,bss
 	align 1
 
-r_rtc_pulse_state:		dc.b $0
+r_rtc_pulse_state:		ds.b 1

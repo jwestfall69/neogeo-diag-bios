@@ -208,10 +208,10 @@ d_screen_xys_list:
 ; not part of d_screen_xys_list so we can use in row headers
 d_str_0f:		STRING "0123456789ABCDEF"
 
-	section bss
+	section bss,bss
 	align 2
 
-r_tile_offset:		dc.w	$0
-r_slot_num:		dc.b	$0
-r_slot_max:		dc.b	$0
+r_tile_offset:		ds.w 1
+r_slot_num:		ds.b 1
+r_slot_max:		ds.b 1
 
