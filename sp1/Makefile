@@ -40,6 +40,7 @@ OBJS = $(OBJ_DIR)/auto_tests.o \
        $(OBJ_DIR)/tests/color_bars_smpte.o \
        $(OBJ_DIR)/tests/controller.o \
        $(OBJ_DIR)/tests/cpu_pal_addr.o \
+       $(OBJ_DIR)/tests/irq.o \
        $(OBJ_DIR)/tests/memory_card.o \
        $(OBJ_DIR)/tests/memory_common.o \
        $(OBJ_DIR)/tests/misc_input.o \

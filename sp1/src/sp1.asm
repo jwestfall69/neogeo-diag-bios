@@ -26,7 +26,7 @@ _start:
 		clr.b	r_p1_input_edge
 		clr.b	r_p1_input_aux
 		clr.b	r_p1_input_aux_edge
-		move.w	#7, REG_IRQACK
+		move.w	#ACK_IRQ1|ACK_IRQ2|ACK_IRQ3, REG_IRQACK
 		move.w	#$4000, REG_LSPCMODE
 		lea	REG_VRAMRW, a6					; a6 will always be REG_VRAMRW
 		moveq	#DSUB_INIT_PSEUDO, d7				; init dsub for pseudo subroutines

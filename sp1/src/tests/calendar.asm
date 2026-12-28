@@ -53,7 +53,7 @@ calendar_tests:
 	.test_exit:
 		move	#$2700, sr			; disable interrupts
 		move.w	#$0, ($4,a6)			; disable timer
-		move.w	#$2, ($a,a6)			; ack timer interrupt
+		move.w	#ACK_IRQ2, REG_IRQACK		; ack timer interrupt
 		rts
 
 rtc_set_1_hz:
@@ -72,7 +72,7 @@ rtc_set_4096_hz:
 
 rtc_update_hz:
 		move.w	#$20, ($4,a6)		; Reload counter as soon as REG_TIMERLOW is written to
-		clr.w	r_timer_count
+		clr.w	r_irq2_count
 		bsr	rtc_send_command
 
 		move.l	d1, -(a7)
@@ -84,7 +84,7 @@ rtc_update_hz:
 		moveq	#20, d0
 		SSA3	fix_clear_line		; removes waiting for calendar pulse... line
 
-		move.l	(a7)+, ($6,a6)		; timer high
+		move.l	(a7)+, ($6,a6)		; timer value
 		move.w	#$90, ($4,a6)		; lspcmode
 		move	#$2100, sr		; enable interrupts
 		moveq	#$0, d2			; zero out pulse counter
@@ -99,7 +99,7 @@ rtc_print_data:
 
 		moveq	#14, d0
 		moveq	#12, d1
-		move.w	r_timer_count, d2
+		move.w	r_irq2_count, d2
 		RSUB	print_hex_word
 
 		moveq	#14, d0
@@ -131,13 +131,13 @@ rtc_send_command:
 	.loop_next:
 		moveq	#$1, d1
 		and.b	d0, d1
-		move.b	d1, (a0)  	; write bit 0 from d0
+		move.b	d1, (a0)	; write bit 0 from d0
 		addq.b	#2, d1
 		nop
-		move.b	d1, (a0)  	; rtc clock high
+		move.b	d1, (a0)	; rtc clock high
 		subq.b	#2, d1
 		lsr.b	#1, d0		; shift right d0 to prep for next bit to send (next loop)
-		move.b	d1, (a0)  	; rtc clock low to tigger shift
+		move.b	d1, (a0)	; rtc clock low to tigger shift
 		dbra	d2, .loop_next
 		move.b	#$4, (a0)	; rtc stb high
 		nop
