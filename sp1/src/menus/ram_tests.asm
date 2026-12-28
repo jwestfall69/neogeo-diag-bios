@@ -30,11 +30,11 @@ ram_tests_menu:
 	align 1
 
 d_menu_list:
-	MENU_ENTRY manual_work_ram_tests, d_str_work_ram_test_loop, 0
 	MENU_ENTRY manual_backup_ram_tests, d_str_backup_ram_tests, 1
 	MENU_ENTRY manual_palette_ram_tests, d_str_pal_ram_tests, 0
 	MENU_ENTRY manual_video_ram_32k_tests, d_str_vram_32k_tests, 0
 	MENU_ENTRY manual_video_ram_2k_tests, d_str_vram_2k_tests, 0
+	MENU_ENTRY manual_work_ram_tests, d_str_work_ram_test_loop, 0
 	MENU_LIST_END
 
 d_xys_menu_title:		XY_STRING LEFT_MARGIN, 5, "RAM TESTS"
