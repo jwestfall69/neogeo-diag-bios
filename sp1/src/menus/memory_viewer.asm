@@ -70,6 +70,10 @@ view_prog_p2:
 		lea	P2_ROM_START, a0
 		bra	view_memory
 
+view_vector_table:
+		lea	$0, a0
+		bra	view_memory
+
 view_vram_32k:
 		lea	$0, a0
 		bra	view_video_memory
@@ -80,7 +84,6 @@ view_vram_2k:
 
 view_work_ram:
 		lea	WORK_RAM_START, a0
-		bra	view_memory
 
 view_memory:
 		moveq	#0, d0
@@ -107,6 +110,7 @@ d_menu_list:
 	MENU_ENTRY view_palette_ram, d_str_palette_ram, 0
 	MENU_ENTRY view_prog_p1, d_str_prog_p1, 0
 	MENU_ENTRY view_prog_p2, d_str_prog_p2, 0
+	MENU_ENTRY view_vector_table, d_str_vector_table, 0
 	MENU_ENTRY view_vram_2k, d_str_vram_2k, 0
 	MENU_ENTRY view_vram_32k, d_str_vram_32k, 0
 	MENU_ENTRY view_work_ram, d_str_work_ram, 0
@@ -125,6 +129,7 @@ d_str_mmio_3c:			STRING "MMIO 3C0000"
 d_str_palette_ram:		STRING "PALETTE RAM"
 d_str_prog_p1:			STRING "PROG P1 ROM"
 d_str_prog_p2:			STRING "PROG P2 ROM"
+d_str_vector_table:		STRING "VECTOR TABLE"
 d_str_vram_2k:			STRING "VRAM 2K"
 d_str_vram_32k:			STRING "VRAM 32K"
 d_str_work_ram:			STRING "WORK RAM"
